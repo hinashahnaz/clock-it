@@ -8,7 +8,7 @@ Your manager emails "let's meet at 5pm EST". Your friend in Berlin texts "call a
 
 <img src="images/preview.gif" width="300" alt="The Clock It window: a hand taps, the sun moves to your hour, and friends appear at theirs">
 
-[Watch the 43 second demo] https://drive.google.com/file/d/1G4fR0cfaKqtWq24cRp69MzF_bEeCzDkQ/view?usp=sharing 
+[Watch the 43 second demo](https://drive.google.com/file/d/1G4fR0cfaKqtWq24cRp69MzF_bEeCzDkQ/view?usp=sharing)
 
 ## Who it's for
 
