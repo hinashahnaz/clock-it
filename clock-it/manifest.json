@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Clock It",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqCNcCveiiXD4TzdL7a2Uv3L57IoPoNEc2FVAqpljdB0opjyd5gI6pCTGnO8vU7OnGI140x/nPVWjKu5tXX5XaWurD0qMvogu8+TQOMFpckqLxm2k9Iy2V5jBayrG+/3ue/mjMqbfJWZIieUzRkg57uH6fRR67AYuHP6Lp8kkpZ1mlvLTdyLDFmnntYSLBTvzz24YeqeuInIvn1YDfekwCw5gr2ZjaDFsKj1Pe5PdIwzrrMkGFOQHwL7Sy+V4nIokVgQEy6eoJbPkSuZ9Ktunhj7Fa9GpP0KITxoLokNFCVs86sa/lwWuQ8q/ZEv+SRIS0RH41vPqeDq/00xJGVB0zQIDAQAB",
   "description": "When a friend writes a time, see it in your own time zone. Works in WhatsApp Web, Telegram Web and Gmail.",
   "minimum_chrome_version": "116",

@@ -35,6 +35,8 @@ To check that it works, click the Clock It icon, open **Settings** and press **S
 
 **On WhatsApp Web and Telegram Web:** the first time a friend mentions a time, Clock It asks where they are. Type their city or country once. After that, their times show up in yours, with a notification.
 
+**Anywhere else, like LinkedIn, Slack or Instagram:** click the Clock It icon and type or paste the time, like "5pm EST", "9am Berlin" or "7pm Lena". You see your time straight away.
+
 **If your friend has Clock It too:** they can open your chat, press **Share my time zone** and send the message. You won't have to type anything.
 
 **When you travel:** Clock It follows your laptop's time zone. Friends you shared yours with need a new message from you, and it reminds you to send one.
@@ -45,7 +47,7 @@ To check that it works, click the Clock It icon, open **Settings** and press **S
 
 - Your messages stay in your browser. Clock It doesn't send them anywhere, and there is no account to make.
 - If someone writes "at 7" without am or pm, it makes a guess. You can switch it with one click.
-- It works in the browser on a laptop, not in phone apps or desktop apps.
+- It works in the browser on a laptop, not in phone apps or desktop apps. There's no Safari version yet.
 - It reads times best in English.
 - This is an early version. If a time looks wrong or doesn't show up, please open an issue here.
 

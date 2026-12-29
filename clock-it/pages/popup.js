@@ -7,7 +7,7 @@ const nowIn = z => { const w = T.wall(z, Date.now()); return T.clock(w[3], w[4],
 const { el: svg } = TTHand;
 
 /* the sky: the dotted arch is one day, midnight to midnight, with noon at the top */
-const spot = (h, r = 1) => { const a = Math.PI * (1 - h / 24); return [150 + 122 * r * Math.cos(a), 158 - 122 * r * Math.sin(a)]; };
+const spot = h => { const a = Math.PI * (1 - h / 24); return [150 + 122 * Math.cos(a), 158 - 122 * Math.sin(a)]; };
 const orb = svg('g', { class: 'orb' }), pals = svg('g', {}), stars = svg('g', {});
 $('#sky').append(stars, svg('path', { class: 'path', d: 'M28 158A122 122 0 0 1 272 158' }), orb, pals);
 orb.style.transform = 'translate(28px,158px)';
@@ -29,8 +29,9 @@ function sky() {
 function stand(list) {
   const put = [spot(hour())];
   pals.replaceChildren(...list.filter(([, p]) => p.zone).slice(0, 12).map(([, p], i) => {
-    const h = hour(p.zone); let r = 1, at = spot(h);
-    while (put.some(q => Math.hypot(q[0] - at[0], q[1] - at[1]) < 26) && r > 0.4) at = spot(h, r -= 0.05);
+    // people at the same hour stand next to each other
+    const h = hour(p.zone); let k = 0, at = spot(h);
+    while (put.some(q => Math.hypot(q[0] - at[0], q[1] - at[1]) < 25) && k++ < 60) { const x = h + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.2; if (x >= 0 && x <= 24) at = spot(x); }
     put.push(at);
     const g = svg('g', { class: 'pal' }, svg('circle', { cx: at[0], cy: at[1], r: 12, fill: 'var(--onsky)' }), svg('text', { x: at[0], y: at[1] + 4.5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: 'var(--sky)' }, [...p.name.replace(/^[^\p{L}\p{N}]+/u, '')][0]?.toUpperCase() || '?'));
     g.style.animationDelay = i * 60 + 120 + 'ms'; return g;
@@ -54,12 +55,32 @@ async function draw() {
   $('#notify').checked = settings.notify !== false; $('#h24').checked = h24; $('#motion').checked = settings.motion !== false;
   colors(settings.color || TTTheme.DEFAULT);
   const where = { wa: 'WhatsApp', tg: 'Telegram' }, list = Object.entries(people).sort((a, b) => a[1].name.localeCompare(b[1].name));
+  pals2 = list.map(([, p]) => p); answer();
   if (open === 'friends') stand(list); else pals.replaceChildren();
   $('#friends').replaceChildren(...(list.length ? list.map(([id, p]) => el('li', { className: 'friend' }, el('b', { textContent: p.name }), el('span', { className: 't', textContent: p.skip ? '' : nowIn(p.zone) }),
     el('span', { className: 'quiet', textContent: p.skip ? 'Not asking' : p.label, title: where[id.split('|')[0]] + (p.from === 'them' ? ', shared by them' : '') }),
     el('span', { className: 'acts' }, el('button', { className: 'link', textContent: p.skip ? 'Set city' : 'Change', onclick: () => run({ do: 'ask', id, name: p.name }) }), el('button', { className: 'link', textContent: 'Remove', onclick: () => run({ do: 'forget', id }) }))))
     : [el('li', { className: 'quiet', textContent: 'Nobody yet. They show up here once you know their city.' })]));
 }
+
+/* the box: type a time from anywhere and see it in yours */
+let pals2 = [], flipped = false, said = '', pause = 0;
+function answer(typing) {
+  const text = $('#when').value, out = $('#answer'); $('#mid').hidden = !!text.trim();
+  if (!text.trim()) { said = ''; return out.replaceChildren(); }
+  const a = TTQuick(text, pals2, mine, Date.now(), flipped);
+  clearTimeout(pause);
+  if (typing && a.ask === 'unknown') { a.ask = 'place'; pause = setTimeout(() => answer(), 1000); } // maybe still typing the name
+  const hint = { time: /\d/.test(text) ? 'Add am or pm, and a place' : 'Start with a time, like 5pm', place: 'Now add a place, like Berlin or EST', unknown: "I don't know that place. Try the nearest big city." }[a.ask];
+  const key = hint || JSON.stringify(a.list) + h24; if (key === said) return; said = key;
+  if (hint) return out.replaceChildren(el('p', { textContent: hint }));
+  const flip = a.list.every(x => x.t.sure) ? [] : [el('button', { type: 'button', textContent: a.list[0].t.h < 12 ? 'Meant pm?' : 'Meant am?', onclick: () => { flipped = !flipped; answer(); $('#when').focus(); } })];
+  const [x] = a.list, from = `in ${x.place}`;
+  if (a.list.length === 1) out.replaceChildren(el('p', {}, `${T.quote(x.t, h24)} ${from} is`, ...flip), el('p', { className: 'yes', textContent: T.say(x.r, h24) }));
+  else out.replaceChildren(...a.list.map(y => el('p', { className: 'line' }, `${T.quote(y.t, h24)} is `, el('b', { textContent: T.say(y.r, h24) }))), ...flip);
+  tap();
+}
+$('#when').oninput = () => { flipped = false; answer(true); };
 
 let open = '';
 function sheet(which) {
@@ -85,9 +106,9 @@ async function page() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   const s = await chrome.tabs.sendMessage(tab.id, { do: 'status' }).catch(() => null);
   const say = t => $('#mid').replaceChildren(el('p', { textContent: t }));
-  if (!s) return say('Open WhatsApp, Telegram or Gmail in this browser. Already open? Reload it.');
+  if (!s) return;
   if (s.mail) return;
-  if (!s.chat) return say('Open a chat to start.');
+  if (!s.chat) return;
   if (!s.count) return say("I can't find any messages in this chat.");
   $('#mid').replaceChildren(el('button', { className: 'pill', textContent: 'Share my time zone', onclick: async () => {
     const r = await chrome.tabs.sendMessage(tab.id, { do: 'share' }).catch(() => null);

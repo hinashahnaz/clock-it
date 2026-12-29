@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><title>Clock It</title><link rel="stylesheet" href="style.css">
 <body><main class="popup">
-<svg id="sky" viewBox="0 0 300 400" aria-hidden="true"></svg>
+<svg id="sky" viewBox="0 0 300 440" aria-hidden="true"></svg>
 <div id="clock"><div id="now"></div><p id="here"></p></div>
-<div id="mid" role="status"></div>
+<div id="ask"><input id="when" type="text" placeholder="Try 5pm EST" aria-label="Type a time and a place" autocomplete="off" spellcheck="false"><div id="answer" role="status"></div><div id="mid" role="status"></div></div>
 <button id="hand" aria-label="Clock it"></button>
 <button class="word" id="toFriends" aria-expanded="false">Friends</button><button class="word" id="toSettings" aria-expanded="false">Settings</button>
 <div class="sheet" id="friendsSheet"><div class="top"><h2>Friends</h2><button class="link close">Done</button></div><ul class="in" id="friends"></ul></div>
@@ -10,4 +10,4 @@
 <div class="colors" id="colors" role="radiogroup" aria-label="Color"></div>
 <label class="row">Notifications <input type="checkbox" id="notify"></label><label class="row">24-hour clock <input type="checkbox" id="h24"></label><label class="row">Animation <input type="checkbox" id="motion"></label>
 <div class="row"><button class="link" id="test">Send a test notification</button></div></div></div>
-</main><script src="../src/places.js"></script><script src="../src/times.js"></script><script src="../src/theme.js"></script><script src="../src/hand.js"></script><script src="paint.js"></script><script src="popup.js"></script></body></html>
+</main><script src="../src/places.js"></script><script src="../src/times.js"></script><script src="../src/quick.js"></script><script src="../src/theme.js"></script><script src="../src/hand.js"></script><script src="paint.js"></script><script src="popup.js"></script></body></html>
