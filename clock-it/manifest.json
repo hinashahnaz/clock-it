@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "Clock It",
+  "version": "0.3.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqCNcCveiiXD4TzdL7a2Uv3L57IoPoNEc2FVAqpljdB0opjyd5gI6pCTGnO8vU7OnGI140x/nPVWjKu5tXX5XaWurD0qMvogu8+TQOMFpckqLxm2k9Iy2V5jBayrG+/3ue/mjMqbfJWZIieUzRkg57uH6fRR67AYuHP6Lp8kkpZ1mlvLTdyLDFmnntYSLBTvzz24YeqeuInIvn1YDfekwCw5gr2ZjaDFsKj1Pe5PdIwzrrMkGFOQHwL7Sy+V4nIokVgQEy6eoJbPkSuZ9Ktunhj7Fa9GpP0KITxoLokNFCVs86sa/lwWuQ8q/ZEv+SRIS0RH41vPqeDq/00xJGVB0zQIDAQAB",
+  "description": "When a friend writes a time, see it in your own time zone. Works in WhatsApp Web, Telegram Web and Gmail.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "notifications"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_popup": "pages/popup.html",
+    "default_title": "Clock It"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*",
+        "https://web.telegram.org/*"
+      ],
+      "js": [
+        "src/page-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://web.whatsapp.com/*",
+        "https://web.telegram.org/*",
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "src/places.js",
+        "src/times.js",
+        "src/theme.js",
+        "src/hand.js",
+        "src/sites.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*.woff2"
+      ],
+      "matches": [
+        "https://web.whatsapp.com/*",
+        "https://web.telegram.org/*",
+        "https://mail.google.com/*"
+      ]
+    }
+  ]
+}
